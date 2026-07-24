@@ -1,0 +1,60 @@
+---
+title: Densidad y longitud de puntada
+description: Cuánto hilo poner por milímetro y de qué tamaño hacer cada puntada
+---
+
+La **densidad** es la separación entre puntadas vecinas (en Wilcom se expresa
+como *spacing* en milímetros: menor spacing = más denso). Junto con la
+longitud de puntada, determina la cobertura, el gasto de hilo, el tiempo de
+máquina y — mal ajustada — la mayoría de los problemas de producción.
+
+## Valores de partida
+
+<Fig caption="El mismo bloque satín con tres densidades. La densidad excesiva frunce la tela y rompe hilo.">
+  <FiguraDensidad />
+</Fig>
+
+| Puntada | Spacing inicial | Notas |
+| --- | --- | --- |
+| Satín | 0.40 mm | 0.35 mm para hilo fino o máxima cobertura |
+| Satín sobre polar/toalla | 0.35 mm | con subyacente doble zigzag |
+| Tatami | 0.40 mm | patrones estándar de Wilcom |
+| Tatami "ligero" decorativo | 0.60 – 2.0 mm | deja ver la tela a propósito |
+
+<Callout type="warn">
+El instinto del principiante es subir la densidad cuando la cobertura es
+mala. Casi siempre el problema real es otro: falta subyacente, la puntada va
+en mala dirección o la tela está mal estabilizada. Más densidad = más tirón,
+más fruncido, más roturas de hilo y más tiempo de máquina × 4 cabezas.
+</Callout>
+
+## Ajustes según el caso
+
+- **Diseños que se escalan hacia abajo**: al reducir un diseño, la misma
+  densidad se vuelve excesiva (las puntadas quedan más cerca). Al reducir más
+  de un 10–15 %, recalcular densidades — otra razón para trabajar siempre
+  desde el `.EMB`.
+- **Colores claros sobre tela oscura**: antes que subir densidad, considerar
+  una capa de subyacente extra o un tono de hilo más cubriente.
+- **Hilo metálico**: bajar densidad (spacing +0.05 a +0.1 mm) y bajar
+  velocidad de máquina; el metálico rompe con facilidad.
+
+## Longitud de puntada
+
+<Fig caption="La misma curva con puntada larga (facetada) y con puntada corta (suave).">
+  <FiguraLongitudPuntada />
+</Fig>
+
+| Contexto | Longitud |
+| --- | --- |
+| Puntada recta (contornos) | 1.5 – 2.5 mm |
+| Curvas cerradas | 1.0 – 1.5 mm |
+| Tatami | 3.5 – 4.2 mm |
+| Recorridos de conexión (travel) | 2.5 – 3.5 mm |
+| Mínimo absoluto | 0.8 mm — por debajo, la máquina "borda en el aire" y marca la tela |
+
+## Impacto en producción
+
+Con 4 cabezas, cada 1 000 puntadas de más son ~1 minuto extra **por ciclo**.
+En una corrida de 200 prendas (50 ciclos), una densidad innecesariamente alta
+puede costar una hora de máquina. Digitizar con la densidad justa es dinero.

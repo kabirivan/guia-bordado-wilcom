@@ -1,0 +1,66 @@
+---
+title: Introducción al digitizado
+description: Qué es digitizar, el flujo de trabajo del taller y los formatos de archivo
+---
+
+**Digitizar** es convertir un arte (logo, texto, ilustración) en instrucciones
+de puntada que la máquina puede ejecutar: dónde entra la aguja, en qué orden,
+con qué tipo de puntada y con qué hilo. No es "convertir una imagen": es
+rediseñar el arte en el lenguaje del hilo, decidiendo cosas que la imagen no
+dice — direcciones de puntada, compensaciones, subyacentes y secuencia.
+
+<Callout type="warn">
+La conversión automática (auto-digitizing) sirve solo como borrador. Un diseño
+comercial siempre se revisa y ajusta objeto por objeto: la calidad del bordado
+se decide en el digitizado, no en la máquina.
+</Callout>
+
+## Flujo de trabajo del taller
+
+1. **Recepción del arte** — pedir siempre el archivo en la mejor calidad
+   disponible (vector si existe: AI, EPS, SVG, PDF).
+2. **Análisis** — tamaño final, prenda y tela, cantidad de colores, detalles
+   problemáticos (letras pequeñas, degradados, líneas finas).
+3. **Digitizado en Wilcom** — crear objetos, asignar puntadas, definir
+   secuencia y colores. Guardar siempre el archivo nativo `.EMB`.
+4. **Prueba de bordado** — bordar una muestra en la misma tela (o la más
+   parecida) del pedido. Nunca aprobar solo en pantalla.
+5. **Ajustes** — corregir compensación, densidad o secuencia según la muestra.
+6. **Producción** — exportar a formato de máquina y bordar el pedido completo.
+
+<Fig caption="El ciclo del taller: la muestra física decide si se produce o se vuelve al digitizado.">
+  <FiguraFlujoTrabajo />
+</Fig>
+
+## Formatos de archivo
+
+| Formato | Tipo | Uso |
+| --- | --- | --- |
+| `.EMB` | Nativo de Wilcom (objetos) | Archivo maestro editable. Conserva objetos, propiedades y colores. **Siempre se guarda.** |
+| `.DST` | Formato de máquina (Tajima) | El estándar de producción. Solo contiene puntadas: no se puede escalar ni editar bien. |
+| `.EMB → .DST` | Exportación | Se exporta al final, cuando el diseño está aprobado. |
+
+<Callout type="warn">
+Nunca escales un `.DST` más de ±5 %: el archivo solo tiene puntadas y la
+densidad no se recalcula. Para cambiar el tamaño de un diseño, vuelve al
+`.EMB` y exporta de nuevo.
+</Callout>
+
+## Qué implica producir en 4 cabezas / 15 agujas
+
+- **4 cabezas** bordan 4 prendas idénticas a la vez. Un error de digitizado se
+  multiplica por cuatro, igual que cada minuto de tiempo de bordado. Optimizar
+  puntadas y recortes tiene impacto directo en el costo.
+- **15 agujas** significan hasta 15 colores sin parar la máquina. La paleta
+  del diseño se asigna a agujas antes de producir; diseños con más de 15
+  colores requieren paradas para reenhebrar (evitarlos siempre que sea
+  posible).
+- La velocidad real de producción depende más de los **recortes, saltos y
+  cambios de color** que de la cantidad de puntadas. Un diseño bien
+  secuenciado corre parejo en las 4 cabezas.
+
+## Reglas de oro
+
+- El archivo maestro es el `.EMB`; el `.DST` es descartable.
+- Toda decisión se toma pensando en la **tela final**, no en la pantalla.
+- La muestra física manda: si la muestra falla, se corrige el digitizado.

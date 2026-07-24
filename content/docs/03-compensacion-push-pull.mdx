@@ -1,0 +1,67 @@
+---
+title: Compensación push-pull
+description: Por qué el bordado se deforma sobre la tela y cómo corregirlo desde el digitizado
+---
+
+Al bordar, el hilo bajo tensión **tira de la tela hacia adentro en la
+dirección de la puntada** (pull) y el volumen de hilo **empuja hacia afuera en
+los extremos, perpendicular a la puntada** (push). El resultado: un círculo
+digitizado perfecto sale de la máquina como un óvalo, y dos objetos que debían
+tocarse quedan separados por una línea de tela.
+
+<Fig caption="Un círculo con puntadas horizontales se encoge a lo ancho (tirón) y crece a lo alto (empuje).">
+  <FiguraPushPull />
+</Fig>
+
+## Cómo se corrige
+
+La **compensación de tirón (pull compensation)** agranda cada objeto en la
+dirección de la puntada, de modo que al deformarse quede del tamaño previsto.
+En Wilcom se ajusta por objeto en **Object Properties → Effects → Others →
+Pull Compensation**, en milímetros o porcentaje.
+
+<Fig caption="El objeto compensado se digitiza más ancho; el tirón lo devuelve al tamaño del diseño.">
+  <FiguraCompensacion />
+</Fig>
+
+Valores de partida (ajustar siempre con muestra física):
+
+| Tela | Compensación |
+| --- | --- |
+| Tejido estable (twill, gabardina, denim) | 0.2 mm |
+| Piqué (polos) | 0.3 – 0.4 mm |
+| Punto / camiseta (jersey) | 0.4 – 0.6 mm |
+| Polar / toalla | 0.6 mm o más |
+| Gorra (frente estructurado) | 0.2 – 0.3 mm |
+
+## Complementos de la compensación
+
+La compensación numérica no trabaja sola:
+
+- **Subyacente correcto** — estabiliza la tela antes de la puntada de
+  cubierta y reduce cuánto hay que compensar (ver [Subyacentes](/docs/04-subyacentes)).
+- **Solapamiento entre objetos** — donde dos colores se tocan, el objeto de
+  abajo se extiende 0.5 – 1 mm por debajo del de arriba. Nunca digitizar
+  bordes "a tope": el push-pull abre la unión.
+- **Direcciones de puntada pensadas** — la deformación ocurre en la dirección
+  de la puntada; variar direcciones reparte las tensiones en lugar de
+  acumularlas en un solo eje.
+
+<Fig caption="Dos colores a tope se separan al coser; con solapamiento la unión queda tapada.">
+  <FiguraSolapamiento />
+</Fig>
+
+<Callout type="warn">
+Los huecos entre colores no se corrigen agregando más densidad, sino con
+solapamiento y compensación. Más densidad solo agrava el problema: más hilo,
+más tirón.
+</Callout>
+
+## Cómo diagnosticar en la muestra
+
+| Síntoma | Causa probable | Corrección |
+| --- | --- | --- |
+| Hueco de tela entre dos colores | Falta solapamiento | Extender el objeto inferior bajo el superior |
+| Círculos que salen ovalados | Falta compensación | Subir pull compensation en la dirección de puntada |
+| Letras más delgadas que el diseño | Tirón en columnas satín | Subir compensación o ensanchar la columna |
+| Contorno desalineado del relleno | El relleno deformó la tela antes del contorno | Mejorar subyacente del relleno; bordar el contorno al final |

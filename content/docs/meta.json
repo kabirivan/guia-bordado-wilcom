@@ -1,0 +1,15 @@
+{
+  "title": "Guía de Bordado",
+  "pages": [
+    "index",
+    "01-introduccion",
+    "02-tipos-de-puntada",
+    "03-compensacion-push-pull",
+    "04-subyacentes",
+    "05-densidad-y-longitud",
+    "06-secuencia-y-recortes",
+    "07-telas-y-estabilizadores",
+    "08-letras-pequenas",
+    "09-produccion-multicabezal"
+  ]
+}

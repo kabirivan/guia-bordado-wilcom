@@ -1,0 +1,60 @@
+---
+title: Secuencia y recortes
+description: El orden de bordado, los saltos, los recortes y los cambios de color
+---
+
+La **secuencia** es el orden en que se bordan los objetos del diseño. Una
+buena secuencia produce un bordado bien registrado (todo alineado) y una
+corrida rápida; una mala secuencia produce descuadres, nidos de hilo por
+detrás y tiempo de máquina desperdiciado.
+
+## Principios de secuencia
+
+1. **De fondo a detalle** — primero los rellenos grandes, luego los detalles,
+   los contornos y las letras al final.
+2. **Del centro hacia afuera** — en diseños grandes, bordar primero el centro
+   reparte la tensión de la tela hacia los bordes.
+3. **Agrupar por color** — cada cambio de aguja cuesta tiempo; bordar todos
+   los objetos de un color antes de cambiar, siempre que el solapamiento y el
+   registro lo permitan.
+4. **Contornos después de lo que contornean** — el contorno tapa las
+   irregularidades del borde del relleno, no al revés.
+
+## Conexiones entre objetos
+
+<Fig caption="La aguja recorre la secuencia: el recorrido tapado no necesita recorte; el salto sí.">
+  <FiguraSecuencia />
+</Fig>
+
+| Conexión | Qué es | Cuándo |
+| --- | --- | --- |
+| **Recorrido tapado** (travel run) | Puntada recta que viaja por debajo de un objeto que se bordará encima | Siempre que el trayecto quede cubierto |
+| **Salto + recorte** (trim) | La máquina salta sin bordar y corta el hilo | Cuando no hay camino tapado posible |
+
+Cada recorte cuesta 2–4 segundos **por cabeza** y deja dos cabos de hilo. En
+Wilcom, revisar los conectores automáticos (**Connectors**) y la distancia
+mínima de recorte: saltos muy cortos es mejor dejarlos sin recortar si quedan
+ocultos.
+
+<Callout type="warn">
+Un diseño con 40 recortes innecesarios agrega más de 2 minutos por ciclo de
+4 prendas y multiplica los puntos de falla (cabos sueltos, nidos de hilo).
+Antes de exportar, recorre la secuencia con el simulador de puntadas
+(Stitch Player) contando recortes y cambios de color.
+</Callout>
+
+## Amarres (tie-in / tie-off)
+
+Cada objeto empieza con un amarre de entrada y termina con uno de salida para
+que el bordado no se deshaga al recortar. En Wilcom son automáticos
+(**Object Properties → Connectors**), pero conviene verificar que existan
+antes y después de cada recorte, sobre todo en letras pequeñas.
+
+## Cambios de color y 15 agujas
+
+- Cada color del diseño se asigna a una aguja; con 15 agujas, un diseño de
+  hasta 15 colores corre sin intervención.
+- Ordenar los colores para **minimizar cambios**: si el negro aparece al
+  inicio y al final, evaluar si puede bordarse junto sin romper el registro.
+- Documentar la asignación aguja → color (carta de hilos) junto al archivo de
+  producción, para repetir pedidos sin adivinar.

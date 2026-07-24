@@ -1,0 +1,61 @@
+---
+title: Producción multicabezal
+description: Del diseño aprobado a bordar 4 prendas por ciclo sin sorpresas
+---
+
+En una máquina de 4 cabezas todo se multiplica por cuatro: la producción,
+pero también los errores. Este capítulo es la lista de control entre "el
+diseño está listo" y "el pedido está bordado".
+
+## Antes de la corrida
+
+1. **Muestra aprobada** en la tela real del pedido (una sola cabeza basta
+   para la muestra).
+2. **Exportar el `.DST`** desde el `.EMB` final — verificar tamaño y conteo de
+   puntadas contra la muestra aprobada.
+3. **Carta de hilos:** asignación aguja → color documentada (las 15 agujas
+   enhebradas igual en las 4 cabezas).
+4. **Estabilizador y aros** definidos: tipo, capas y tamaño de aro.
+5. **Prueba de las 4 cabezas:** el primer ciclo completo se revisa prenda por
+   prenda — tensiones distintas por cabeza son normales y se corrigen ahí.
+
+<Callout type="warn">
+La primera pieza de cada cabeza es la muestra real de esa cabeza. Una cabeza
+con la tensión de bobina desajustada produce el 25 % del pedido con defecto
+si nadie revisa el primer ciclo.
+</Callout>
+
+<Fig caption="Las 4 cabezas bordan a la vez, pero cada una tiene sus propias tensiones: revisa el primer ciclo completo.">
+  <FiguraCuatroCabezas />
+</Fig>
+
+## Durante la corrida
+
+- **Vigilar roturas de hilo:** si una aguja rompe repetidamente en las 4
+  cabezas, el problema es del diseño (densidad, puntadas demasiado cortas) o
+  del hilo, no de la máquina.
+- **Registro entre ciclos:** revisar cada cierto número de ciclos que el
+  encajado sigue consistente (posición del logo respecto a costuras).
+- **No editar el `.DST` en máquina** salvo emergencia; cualquier corrección
+  real se hace en el `.EMB` y se re-exporta.
+
+## Métricas que conviene anotar
+
+| Métrica | Para qué |
+| --- | --- |
+| Puntadas del diseño | Cotizar y estimar tiempo (≈ 600–800 ppm efectivos) |
+| Tiempo real por ciclo | Detectar diseños mal optimizados |
+| Roturas de hilo por corrida | Diagnóstico temprano de problemas de digitizado |
+| Consumo de hilo | Costeo (Wilcom lo estima en el reporte del diseño) |
+
+## Archivo del pedido
+
+Al cerrar un pedido, guardar juntos:
+
+- El `.EMB` maestro y el `.DST` exportado.
+- La carta de hilos (aguja → color → marca/código de hilo).
+- Tela, estabilizador y aro usados.
+- Foto de la muestra aprobada.
+
+Con eso, repetir el pedido seis meses después toma minutos y sale idéntico —
+que es exactamente lo que el cliente espera de un taller profesional.
