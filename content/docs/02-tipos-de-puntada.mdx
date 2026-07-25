@@ -1,75 +1,187 @@
 ---
 title: Tipos de puntada
-description: Recta, satín y tatami — las tres puntadas base y cuándo usar cada una
+description: Contornos y rellenos según las herramientas del toolbox de Wilcom EmbroideryStudio
 ---
 
-Casi todo bordado comercial se construye con tres tipos de puntada. Dominar
-cuándo usar cada una es la primera decisión de todo digitizado.
+En Wilcom cada objeto lleva un **tipo de puntada** que define cómo la máquina
+la va a bordar. La forma más rápida de crear un objeto con su tipo asignado es
+usar la herramienta correspondiente del toolbox de digitizado — cada una tiene
+su tecla de función. El **Object Properties** deja luego cambiar el tipo sin
+redibujar.
 
-## Puntada recta (run)
+<Callout type="info">
+Las herramientas están organizadas en dos grandes familias: **contornos** (para
+líneas y trazos, F8–F12) y **rellenos + columnas** (para superficies, F2–F6).
+Los atajos F2–F12 están en el capítulo [Atajos de teclado](/docs/10-atajos-teclado).
+</Callout>
 
-Una línea de puntadas sencillas, una tras otra.
+## Puntadas de contorno
 
-<Fig caption="La puntada recta avanza penetración por penetración a lo largo del trazo.">
+Son las que se usan para dibujar líneas: contornos de objetos, detalles finos,
+tallos, decoraciones. Todas trabajan sobre un trazo abierto (o cerrado, pero
+sin rellenarlo).
+
+### Single Run — F8
+
+Una línea de puntadas simples, una tras otra. Es la puntada base de contorno
+y también el material del que están hechos los **travel runs** (los saltos
+cortos que evitan un recorte) y los **subyacentes**.
+
+<Fig caption="Cada punto es una penetración de la aguja; la máquina las conecta con hilo tenso.">
   <FiguraPuntadaRecta />
 </Fig>
 
-- **Usos:** contornos, detalles finos, recorridos de conexión (travel runs) y
-  subyacentes.
 - **Longitud típica:** 1.5 – 2.5 mm. Más corta en curvas cerradas para que la
   línea no se vea facetada.
-- En Wilcom: herramienta **Run** (digitizado de contorno abierto).
-- Para líneas con más presencia se usa **triple run** (cada puntada se borda
-  tres veces).
+- **Cuándo usarla:** contornos finos, detalles pequeños, travel runs,
+  subyacentes de contorno.
+- **Herramienta en Wilcom:** *Single Run* — también accesible como
+  <KbdCombo keys={['Shift', 'N']} />.
 
-## Puntada satín
+### Triple Run — F9
 
-Puntadas en zigzag muy juntas que cruzan una columna de lado a lado. Es la
+El mismo trazo bordado tres veces (ida — vuelta — ida). El resultado es una
+línea con más peso visual que Single Run, sin la producción de un satín.
+
+<Fig caption="Triple Run repite el mismo trazo tres veces: la línea gana cuerpo sin cambiar de tipo de puntada.">
+  <FiguraTripleRun />
+</Fig>
+
+- **Cuándo usarla:** contornos que necesitan presencia media (líneas de dibujo,
+  bordes de ilustración), sin justificar el consumo de hilo del satín.
+- **Ojo con:** triplica la cantidad de puntadas del contorno. En diseños con
+  mucha línea puede sumar tiempo de bordado sin aportar tanto como se cree.
+
+### Backstitch — F11
+
+Imita el **punto atrás** del bordado a mano: cada puntada avanza y luego
+retrocede al punto anterior. Da a la línea una textura tejida, más orgánica
+que Triple Run.
+
+<Fig caption="Cada puntada avanza y retrocede a la anterior — el trazo queda como cosido a mano.">
+  <FiguraBackstitch />
+</Fig>
+
+- **Cuándo usarla:** contornos con carácter artesanal, ilustraciones donde el
+  Single Run se ve demasiado técnico.
+- **Ojo con:** también duplica la cantidad de puntadas respecto de Single Run.
+
+### Stemstitch — F12
+
+Puntadas oblicuas superpuestas que forman una línea trenzada. Imita el
+**punto tallo** del bordado a mano — pensado originalmente para tallos de
+flores y curvas orgánicas.
+
+<Fig caption="Puntadas diagonales superpuestas: la línea sale trenzada, con volumen y dirección.">
+  <FiguraStemstitch />
+</Fig>
+
+- **Cuándo usarla:** contornos decorativos con volumen, tallos, curvas
+  ilustradas, marcos.
+- **Ojo con:** el efecto pierde legibilidad en trazos muy pequeños o muy
+  angulados. Funciona mejor en curvas continuas.
+
+### Motif Run — F10
+
+Repite un **motivo** (un pequeño diseño prehecho) a lo largo del trazo. No es
+una línea continua sino una serie de estampas equiespaciadas.
+
+<Fig caption="El motivo se estampa a intervalos regulares. Sirve para bordes decorativos, no para contornos técnicos.">
+  <FiguraMotifRun />
+</Fig>
+
+- **Cuándo usarla:** bordes decorativos, líneas ornamentales, patrones
+  repetidos.
+- **En Wilcom:** el motivo se elige del **Motif Library**; el espaciado y
+  tamaño se ajustan en Object Properties.
+
+<Callout type="info">
+Todas las puntadas de contorno se pueden convertir entre sí desde el
+**Object Properties** sin volver a dibujar el trazo: cambia el tipo y las
+puntadas se regeneran.
+</Callout>
+
+## Puntadas de relleno
+
+Se usan para superficies: columnas de una letra, formas cerradas, áreas
+grandes. En Wilcom los dos rellenos base son **Satín** y **Tatami**, y se
+aplican desde <KbdCombo keys={['Shift', 'I']} /> y <KbdCombo keys={['Shift', 'M']} />
+respectivamente.
+
+### Satín — Shift+I
+
+Puntadas en zigzag muy juntas que cruzan la columna de lado a lado. Es la
 puntada con mejor brillo y definición.
 
-<Fig caption="Dentro del rango la columna queda firme; pasado el límite, las puntadas flotan y se enganchan.">
+<Fig caption="Dentro del rango la columna queda firme; pasada de ~8 mm las puntadas flotan y se enganchan.">
   <FiguraPuntadaSatin />
 </Fig>
 
-- **Usos:** bordes, letras, columnas y elementos de 1 a 8 mm de ancho.
-- **Ancho mínimo:** ~1 mm (por debajo, las puntadas se acumulan en el mismo
-  punto y rompen hilo o perforan la tela).
-- **Ancho máximo:** ~8 mm. Columnas más anchas producen puntadas flotantes
-  que se enganchan con el uso; a partir de ahí se divide la columna o se pasa
-  a tatami.
-- En Wilcom: **Digitize Closed Object / Column A / Column B / Column C** según
-  la forma de la columna.
+- **Ancho útil:** ~1 a 8 mm.
+- **Ancho mínimo (~1 mm):** por debajo, las puntadas se acumulan en el mismo
+  punto y perforan la tela o rompen hilo.
+- **Ancho máximo (~8 mm):** por encima, las puntadas se aflojan, se ven
+  flotantes y se enganchan con el uso.
+- **Cuándo usarla:** bordes, letras, columnas y elementos entre 1 y 8 mm de
+  ancho.
 
 <Callout type="warn">
 Satín de más de 8 mm de ancho es la causa más común de bordados que se
-"despeinan" con el uso y el lavado. Divide la forma o usa tatami.
+"despeinan" con el lavado. Divide la columna o pásala a tatami.
 </Callout>
 
-## Puntada tatami (relleno)
+### Tatami — Shift+M
 
 Filas de puntadas rectas que llenan un área, con las penetraciones desfasadas
 entre filas para que la superficie se vea uniforme.
 
-<Fig caption="El relleno tatami se construye fila por fila con las penetraciones desfasadas.">
+<Fig caption="El tatami avanza fila por fila; el desfase entre filas evita que se marquen líneas.">
   <FiguraPuntadaTatami />
 </Fig>
 
-- **Usos:** cualquier área mayor que lo que admite el satín.
 - **Longitud de puntada típica:** 3.5 – 4.2 mm.
-- El **patrón de desfase (offset)** evita que las penetraciones formen líneas
-  visibles. Wilcom trae patrones predefinidos; el estándar funciona para la
-  mayoría de casos.
-- La **dirección de puntada** define cómo refleja la luz el relleno: áreas
-  contiguas con direcciones distintas se distinguen aunque tengan el mismo
-  color de hilo.
+- **Cuándo usarlo:** cualquier área que no entre en el rango del satín.
+- **Patrón de desfase (offset):** Wilcom trae varios patrones predefinidos; el
+  estándar cubre la mayoría de casos.
+- **Dirección de puntada:** define cómo refleja la luz el relleno. Dos áreas
+  contiguas con la misma tinta pero distinta dirección se distinguen
+  claramente.
+
+## Herramientas de objeto — cómo se dibuja cada forma
+
+Wilcom separa **el tipo de puntada** (satín, tatami, run…) del **tipo de
+objeto** (cómo se define la forma). Estas son las herramientas de dibujo de
+objetos cerrados:
+
+| Herramienta | Atajo | Para qué sirve |
+| --- | --- | --- |
+| **Column A** | <Kbd>F4</Kbd> o <KbdCombo keys={['Shift', 'A']} /> | Columnas donde marcas cada par de puntos opuestos. Ideal para letras y formas alargadas. |
+| **Column B** | <Kbd>F5</Kbd> | Columnas donde dibujas los dos lados por separado; permite anchos y curvas independientes. |
+| **Column C** | <Kbd>F6</Kbd> | Curvas cerradas (anillos, herraduras). |
+| **Complex Fill** | <Kbd>F3</Kbd> | Formas cerradas con relleno tatami. Admite agujeros (islas). |
+| **Complex Turning** | <Kbd>F2</Kbd> | Formas cerradas donde la dirección de la puntada gira siguiendo el contorno — imita cómo giraría la mano al rellenar. |
+| **Appliqué** | <Kbd>F7</Kbd> | Objetos de aplicación (tela cortada + borde de satín). |
+| **Backtrack** | <KbdCombo keys={['Shift', 'X']} /> | Repasa un contorno ya existente con puntada recta. Útil para cerrar bordes. |
+
+<Callout type="info">
+La regla mental: **la herramienta define la forma, el Object Properties
+define el tipo de puntada**. Un mismo objeto de *Complex Fill* puede
+bordarse como tatami o como satín — solo cambia el tipo en el panel.
+</Callout>
 
 ## Tabla de decisión rápida
 
-| Elemento | Puntada |
+| Elemento del arte | Herramienta / tipo de puntada |
 | --- | --- |
-| Contorno o línea fina | Recta (o triple run) |
-| Letra, borde, forma de 1–8 mm | Satín |
-| Área grande | Tatami |
+| Contorno fino, línea técnica | Single Run (<Kbd>F8</Kbd>) |
+| Contorno con más peso, línea de dibujo | Triple Run (<Kbd>F9</Kbd>) o Backstitch (<Kbd>F11</Kbd>) |
+| Tallo, curva decorativa | Stemstitch (<Kbd>F12</Kbd>) |
+| Borde ornamental repetido | Motif Run (<Kbd>F10</Kbd>) |
+| Letra, borde, columna de 1–8 mm | Column A/B (<Kbd>F4</Kbd>/<Kbd>F5</Kbd>) + Satín |
+| Curva cerrada estrecha | Column C (<Kbd>F6</Kbd>) + Satín |
+| Área grande | Complex Fill (<Kbd>F3</Kbd>) + Tatami |
+| Área grande con dirección que gira | Complex Turning (<Kbd>F2</Kbd>) + Tatami |
+| Parche de tela | Appliqué (<Kbd>F7</Kbd>) |
 | Detalle menor a 1 mm | Eliminarlo o exagerarlo — no se puede bordar |
 
 <Callout type="info">

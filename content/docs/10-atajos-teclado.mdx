@@ -1,0 +1,341 @@
+---
+title: Atajos de teclado
+description: Los shortcuts de Wilcom EmbroideryStudio con animación de lo que hace cada uno
+---
+
+Digitizar es un trabajo de miles de clics: sin atajos de teclado se hace lento
+y cansado. Este capítulo cubre los atajos oficiales de Wilcom
+EmbroideryStudio, con animaciones de los más usados y tablas de referencia
+completas por categoría.
+
+<Callout type="info">
+Además de estos atajos, funcionan los estándar de Windows: <Kbd>Alt</Kbd> +
+la letra subrayada en cada menú abre esa opción. Para cancelar cualquier
+comando en curso, pulsa <Kbd>Esc</Kbd> dos veces.
+</Callout>
+
+## Los que se usan cada minuto
+
+Estos son los que conviene memorizar primero. Con estos siete atajos se
+resuelve la mayor parte del trabajo de digitizado.
+
+<ShortcutDemo
+  title="Deshacer"
+  keys={['Ctrl', 'Z']}
+  caption="Ctrl+Z revierte el último cambio. Ctrl+Y lo rehace."
+>
+  <DemoUndo />
+</ShortcutDemo>
+
+<ShortcutDemo
+  title="TrueView — vista realista"
+  keys={['T']}
+  caption="Alterna entre la vista de objetos y la vista de puntadas como se verán bordadas."
+>
+  <DemoTrueView />
+</ShortcutDemo>
+
+<ShortcutDemo
+  title="Mostrar / ocultar puntadas"
+  keys={['S']}
+  caption="Deja solo los contornos para revisar formas y direcciones sin la distracción del hilo."
+>
+  <DemoShowStitches />
+</ShortcutDemo>
+
+<ShortcutDemo
+  title="Zoom"
+  keys={['Z']}
+  caption="Z acerca ×2, Shift+Z aleja ×2 y 0 encuadra todo el diseño."
+>
+  <DemoZoom />
+</ShortcutDemo>
+
+<ShortcutDemo
+  title="Editar nodos (reshape)"
+  keys={['H']}
+  caption="Muestra los nodos del objeto seleccionado para editar la forma."
+>
+  <DemoReshape />
+</ShortcutDemo>
+
+<ShortcutDemo
+  title="Siguiente objeto"
+  keys={['Tab']}
+  caption="Selecciona el siguiente objeto en el orden de bordado. Shift+Tab retrocede."
+>
+  <DemoNextObject />
+</ShortcutDemo>
+
+<ShortcutDemo
+  title="Medir distancia"
+  keys={['M']}
+  caption="Punto de inicio, punto final: Wilcom muestra la distancia real en milímetros."
+>
+  <DemoMeasure />
+</ShortcutDemo>
+
+## Selección y organización
+
+<ShortcutDemo
+  title="Seleccionar todo"
+  keys={['Ctrl', 'A']}
+  caption="Ctrl+A selecciona todo el diseño. Esc deselecciona."
+>
+  <DemoSelectAll />
+</ShortcutDemo>
+
+<ShortcutDemo
+  title="Agrupar"
+  keys={['Ctrl', 'G']}
+  caption="Convierte varios objetos en un grupo: se mueven, escalan y colorean juntos. Ctrl+U desagrupa."
+>
+  <DemoGroup />
+</ShortcutDemo>
+
+<ShortcutDemo
+  title="Duplicar"
+  keys={['Ctrl', 'D']}
+  caption="Copia el objeto seleccionado en su misma posición, listo para reubicar."
+>
+  <DemoDuplicate />
+</ShortcutDemo>
+
+## Transformar
+
+<ShortcutDemo
+  title="Espejar horizontalmente"
+  keys={['Ctrl', '1']}
+  caption="Invierte el objeto sobre su eje vertical. Útil para logos que van en la manga contraria."
+>
+  <DemoMirrorH />
+</ShortcutDemo>
+
+<ShortcutDemo
+  title="Espejar verticalmente"
+  keys={['Alt', '1']}
+  caption="Invierte el objeto sobre su eje horizontal."
+>
+  <DemoMirrorV />
+</ShortcutDemo>
+
+<ShortcutDemo
+  title="Mover con las flechas"
+  keys={['←', '→', '↑', '↓']}
+  caption="Cada flecha empuja el objeto seleccionado 1 píxel. Shift+flecha lo mueve más."
+>
+  <DemoNudge />
+</ShortcutDemo>
+
+## Digitizado — herramientas de dibujo
+
+<ShortcutDemo
+  title="Complex Turning / Complex Fill / Column A"
+  keys={['F2', 'F3', 'F4']}
+  caption="Las teclas de función activan directamente cada herramienta de digitizado."
+>
+  <DemoDigitizingTools />
+</ShortcutDemo>
+
+<ShortcutDemo
+  title="Aplicar Satín o Tatami"
+  keys={['Shift', 'I / M']}
+  caption="Shift+I convierte el objeto seleccionado a satín. Shift+M lo convierte a tatami."
+>
+  <DemoApplyStitch />
+</ShortcutDemo>
+
+## Navegar la secuencia de bordado
+
+<ShortcutDemo
+  title="Recorrer la secuencia"
+  keys={['Home', 'PgDn', 'End']}
+  caption="Home va al inicio, End al final, PgDn/PgUp saltan de color a color."
+>
+  <DemoSequenceNav />
+</ShortcutDemo>
+
+<Callout type="info">
+Estas teclas son la base del **stitch player** (reproductor de puntadas): con
+<Kbd>Shift</Kbd> + <Kbd>R</Kbd> arrancas la animación y con las flechas
+avanzas o retrocedes puntada por puntada.
+</Callout>
+
+---
+
+## Referencia completa
+
+Los atajos oficiales del **Wilcom Masterclass 1**, organizados por categoría.
+
+### Funciones generales
+
+| Acción | Atajo |
+| --- | --- |
+| Nuevo diseño | <KbdCombo keys={['Ctrl', 'N']} /> |
+| Abrir diseño | <KbdCombo keys={['Ctrl', 'O']} /> |
+| Cerrar diseño | <KbdCombo keys={['Alt', 'F', 'C']} /> |
+| Guardar | <KbdCombo keys={['Ctrl', 'S']} /> |
+| Guardar como | <KbdCombo keys={['Alt', 'F', 'A']} /> |
+| Exportar archivo de máquina | <KbdCombo keys={['Shift', 'E']} /> |
+| Imprimir | <KbdCombo keys={['Ctrl', 'P']} /> |
+| Mostrar / ocultar cuadrícula | <KbdCombo keys={['Shift', 'G']} /> |
+| Mostrar / ocultar ventana Overview | <KbdCombo keys={['Shift', 'V']} /> |
+| Mostrar / ocultar Color-Object List | <KbdCombo keys={['Shift', 'L']} /> |
+| Mostrar Stitch List | <KbdCombo keys={['Shift', 'J']} /> |
+| Abrir diálogo de lettering | <Kbd>A</Kbd> |
+| Medir distancia en pantalla | <Kbd>M</Kbd> |
+| Mostrar tooltip de medida | <KbdCombo keys={['Ctrl', 'I']} /> |
+| Deshacer | <KbdCombo keys={['Ctrl', 'Z']} /> |
+| Rehacer | <KbdCombo keys={['Ctrl', 'Y']} /> |
+| Cancelar comando | <Kbd>Esc</Kbd> |
+| Ayuda en línea | <Kbd>F1</Kbd> |
+| Salir de la aplicación | <KbdCombo keys={['Alt', 'F4']} /> |
+
+### Cortar, copiar y pegar
+
+| Acción | Atajo |
+| --- | --- |
+| Cortar objeto | <KbdCombo keys={['Ctrl', 'X']} /> |
+| Copiar objeto | <KbdCombo keys={['Ctrl', 'C']} /> |
+| Pegar objeto | <KbdCombo keys={['Ctrl', 'V']} /> |
+| Duplicar | <KbdCombo keys={['Ctrl', 'D']} /> |
+| Duplicar con desplazamiento | <KbdCombo keys={['Ctrl', 'Shift', 'G']} /> |
+| Pegar especial · centrar en puntada actual | <KbdCombo keys={['Ctrl', 'Alt', 'V']} /> |
+| Pegar especial · iniciar en puntada actual | <KbdCombo keys={['Shift', 'Alt', 'V']} /> |
+| Eliminar objeto seleccionado | <Kbd>Delete</Kbd> |
+
+### Selección de objetos
+
+| Acción | Atajo |
+| --- | --- |
+| Seleccionar todo | <KbdCombo keys={['Ctrl', 'A']} /> |
+| Deseleccionar todo | <Kbd>Esc</Kbd> o <Kbd>X</Kbd> |
+| Seleccionar por color | <KbdCombo keys={['Ctrl', 'Alt', 'A']} /> |
+| Activar herramienta Select | <Kbd>O</Kbd> |
+| Seleccionar objeto en la aguja actual | <KbdCombo keys={['Shift', 'O']} /> |
+| Siguiente objeto | <Kbd>Tab</Kbd> |
+| Objeto anterior | <KbdCombo keys={['Shift', 'Tab']} /> |
+| Añadir siguiente a la selección | <KbdCombo keys={['Ctrl', 'Tab']} /> |
+| Añadir anterior a la selección | <KbdCombo keys={['Ctrl', 'Shift', 'Tab']} /> |
+| Activar Polygon Select | <KbdCombo keys={['Ctrl', 'L']} /> |
+| Alternar selección de puntada (Stitch Edit) | <Kbd>Q</Kbd> |
+| Agrupar | <KbdCombo keys={['Ctrl', 'G']} /> |
+| Desagrupar | <KbdCombo keys={['Ctrl', 'U']} /> |
+| Bloquear objeto | <Kbd>K</Kbd> |
+| Desbloquear todo | <KbdCombo keys={['Shift', 'K']} /> |
+
+### Herramientas de digitizado
+
+| Acción | Atajo |
+| --- | --- |
+| Complex Turning | <Kbd>F2</Kbd> |
+| Complex Fill | <Kbd>F3</Kbd> |
+| Column A | <Kbd>F4</Kbd> o <KbdCombo keys={['Shift', 'A']} /> |
+| Column B | <Kbd>F5</Kbd> |
+| Column C | <Kbd>F6</Kbd> |
+| Backtrack | <KbdCombo keys={['Shift', 'X']} /> |
+| Appliqué | <Kbd>F7</Kbd> |
+| Single Run | <Kbd>F8</Kbd> o <KbdCombo keys={['Shift', 'N']} /> |
+| Triple Run | <Kbd>F9</Kbd> |
+| Motif Run | <Kbd>F10</Kbd> |
+| Backstitch | <Kbd>F11</Kbd> |
+| Stemstitch | <Kbd>F12</Kbd> |
+| Aplicar Satín | <KbdCombo keys={['Shift', 'I']} /> |
+| Aplicar Tatami | <KbdCombo keys={['Shift', 'M']} /> |
+| Finalizar objeto (mantener última puntada) | <Kbd>Enter</Kbd> |
+| Finalizar objeto (omitir última puntada) | <Kbd>Space</Kbd> |
+| Borrar último punto de entrada | <Kbd>Bksp</Kbd> |
+| Generar puntadas | <Kbd>G</Kbd> |
+| Alternar entre relleno y run | <Kbd>Space</Kbd> |
+| Alternar entre relleno y manual | <Kbd>Enter</Kbd> |
+| Activar / desactivar Auto Underlay | <Kbd>U</Kbd> |
+| Auto Trace To Vectors | <KbdCombo keys={['Ctrl', 'M']} /> |
+| Activar Branching | <Kbd>I</Kbd> |
+| Combinar vectores | <KbdCombo keys={['Shift', 'H']} /> |
+
+### Vista del diseño
+
+| Acción | Atajo |
+| --- | --- |
+| TrueView on / off | <Kbd>T</Kbd> |
+| Mostrar / ocultar puntadas | <Kbd>S</Kbd> |
+| Mostrar / ocultar contornos | <Kbd>L</Kbd> |
+| Mostrar / ocultar penetraciones | <Kbd>.</Kbd> |
+| Mostrar / ocultar conectores | <KbdCombo keys={['Shift', 'C']} /> |
+| Mostrar / ocultar símbolos de función | <KbdCombo keys={['Shift', 'F']} /> |
+| Ver por color | <KbdCombo keys={['Alt', 'C']} /> |
+| Ocultar otros | <KbdCombo keys={['Shift', 'S']} /> |
+| Mostrar bitmaps | <Kbd>D</Kbd> |
+| Mostrar vectores | <KbdCombo keys={['Shift', 'D']} /> |
+| Zoom marquee | <Kbd>B</Kbd> |
+| Zoom 1:1 (100 %) | <Kbd>1</Kbd> |
+| Especificar factor de zoom | <Kbd>F</Kbd> |
+| Zoom in ×2 | <Kbd>Z</Kbd> |
+| Zoom out ×2 | <KbdCombo keys={['Shift', 'Z']} /> |
+| Encuadrar todo el diseño | <Kbd>0</Kbd> |
+| Encuadrar objetos seleccionados | <KbdCombo keys={['Shift', '0']} /> |
+| Encuadrar al producto | <KbdCombo keys={['Ctrl', '0']} /> |
+| Encuadrar al bastidor | <KbdCombo keys={['Alt', '0']} /> |
+| Activar paneo (mano) | <Kbd>P</Kbd> |
+| Auto Scroll on / off | <KbdCombo keys={['Ctrl', 'Shift', 'A']} /> |
+| Centrar puntada actual en pantalla | <Kbd>C</Kbd> |
+| Vista anterior | <Kbd>V</Kbd> |
+| Refrescar pantalla | <Kbd>R</Kbd> |
+| Activar Stitch Player | <KbdCombo keys={['Shift', 'R']} /> |
+
+### Navegar la secuencia de bordado
+
+| Acción | Atajo |
+| --- | --- |
+| Ir al inicio del diseño | <Kbd>Home</Kbd> |
+| Ir al final del diseño | <Kbd>End</Kbd> |
+| Ir al siguiente color | <Kbd>PgDn</Kbd> |
+| Ir al color anterior | <Kbd>PgUp</Kbd> |
+| Ir al siguiente objeto | <KbdCombo keys={['Ctrl', 'T']} /> |
+| Ir al objeto anterior | <KbdCombo keys={['Shift', 'T']} /> |
+| Al siguiente segmento | <KbdCombo keys={['Ctrl', '→']} /> |
+| Al segmento anterior | <KbdCombo keys={['Ctrl', '←']} /> |
+| A la siguiente función | <KbdCombo keys={['Ctrl', 'PgDn']} /> |
+| A la función anterior | <KbdCombo keys={['Ctrl', 'PgUp']} /> |
+| Al siguiente recorte (trim) | <KbdCombo keys={['Shift', '→']} /> |
+| Al recorte anterior | <KbdCombo keys={['Shift', '←']} /> |
+| 1 puntada adelante / atrás | <Kbd>→</Kbd> / <Kbd>←</Kbd> |
+| 10 puntadas adelante / atrás | <Kbd>↓</Kbd> / <Kbd>↑</Kbd> |
+| 100 puntadas adelante / atrás | <Kbd>+</Kbd> / <Kbd>-</Kbd> (teclado numérico) |
+| 1 000 puntadas adelante / atrás | <KbdCombo keys={['Shift', '+']} /> / <KbdCombo keys={['Shift', '-']} /> |
+
+### Modificar objetos y puntadas
+
+| Acción | Atajo |
+| --- | --- |
+| Restringir movimiento a horizontal / vertical | <KbdCombo keys={['Ctrl', 'drag']} /> |
+| Espejar horizontalmente | <KbdCombo keys={['Ctrl', '1']} /> |
+| Espejar verticalmente | <KbdCombo keys={['Alt', '1']} /> |
+| Mover objeto (nudge) | <Kbd>←</Kbd> <Kbd>→</Kbd> <Kbd>↑</Kbd> <Kbd>↓</Kbd> |
+| Mantener proporciones al escalar | <KbdCombo keys={['Shift', 'drag']} /> |
+| Activar Reshape | <Kbd>H</Kbd> |
+| Activar Show Stitch Angles | <KbdCombo keys={['Alt', 'A']} /> |
+| Activar Show Reshape Nodes | <KbdCombo keys={['Alt', 'N']} /> |
+| Cambiar tipo de nodo | <KbdCombo keys={['clic', 'Space']} /> |
+| Activar Stitch Angles | <KbdCombo keys={['Ctrl', 'H']} /> |
+| Activar Stitch Edit | <Kbd>E</Kbd> |
+| Añadir ángulos (Complex Turning) | <KbdCombo keys={['Ctrl', 'H']} /> |
+| Remover solapamientos | <KbdCombo keys={['Ctrl', 'Shift', 'E']} /> |
+| Verificar integridad del diseño | <Kbd>!</Kbd> |
+
+## Cómo memorizarlos
+
+- **Empieza por los siete "de cada minuto"** — <Kbd>Z</Kbd>, <Kbd>T</Kbd>,
+  <Kbd>S</Kbd>, <Kbd>H</Kbd>, <Kbd>Tab</Kbd>, <Kbd>M</Kbd> y
+  <KbdCombo keys={['Ctrl', 'Z']} />. Con esos ya no vuelves al ratón para lo
+  básico.
+- **Suma uno por sesión** — cada día de trabajo elige un atajo nuevo y fuérzate
+  a usarlo aunque sea más lento las primeras veces. En una semana lo
+  automatizas.
+- **Imprime esta página** — la referencia completa está pensada para tenerla al
+  lado del monitor. Los atajos son los mismos en todas las versiones recientes
+  de EmbroideryStudio.
+
+<Callout type="info">
+Fuente oficial: **Wilcom Masterclass 1 · Keyboard Shortcuts** (Wilcom, 2020).
+</Callout>

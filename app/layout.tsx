@@ -1,7 +1,30 @@
 import { RootProvider } from 'fumadocs-ui/provider/next';
 import type { Metadata } from 'next';
+import { Fraunces, Newsreader, IBM_Plex_Mono } from 'next/font/google';
 import './global.css';
 import { appName } from '@/lib/shared';
+
+const fraunces = Fraunces({
+  subsets: ['latin'],
+  weight: ['400', '600', '700', '900'],
+  variable: '--font-heading',
+  display: 'swap',
+});
+
+const newsreader = Newsreader({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  style: ['normal', 'italic'],
+  variable: '--font-body',
+  display: 'swap',
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-mono',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://bordado.allient.xyz'),
@@ -60,7 +83,11 @@ const translations: Record<string, string> = {
 
 export default function Layout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="es" suppressHydrationWarning>
+    <html
+      lang="es"
+      suppressHydrationWarning
+      className={`${fraunces.variable} ${newsreader.variable} ${ibmPlexMono.variable}`}
+    >
       <body className="flex flex-col min-h-screen">
         <RootProvider i18n={{ locale: 'es', translations }}>
           {children}

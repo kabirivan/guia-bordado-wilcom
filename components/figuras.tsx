@@ -25,7 +25,7 @@ export function Fig({ caption, children }: { caption: string; children: ReactNod
 }
 
 const label = {
-  fontFamily: 'ui-sans-serif, system-ui, sans-serif',
+  fontFamily: 'var(--font-body), Georgia, serif',
   fontSize: 13,
 } as const;
 
@@ -201,14 +201,14 @@ export function FiguraPuntadaRecta() {
         <path
           d="M 40 150 C 200 40, 460 40, 620 150"
           fill="none"
-          stroke={thread}
-          strokeWidth={2.5}
+          stroke={ink}
+          strokeWidth={2}
         />
         {dots.map((d, i) => (
           <circle key={i} cx={d.x} cy={d.y} r={3.5} fill={ink} />
         ))}
       </g>
-      <text x={330} y={185} textAnchor="middle" fill={blue} {...labelSmall} opacity={0}>
+      <text x={330} y={185} textAnchor="middle" fill={ink} {...labelSmall} opacity={0}>
         Cada punto es una penetración de la aguja · 1.5 – 2.5 mm entre puntos, más corto en curvas
         <FadeIn dur={dur} from={0.58} to={0.68} />
       </text>
@@ -218,9 +218,8 @@ export function FiguraPuntadaRecta() {
 
 export function FiguraPuntadaSatin() {
   const dur = '7s';
-  // Las dos líneas centrales de la columna ancha se "aflojan" al final
   const flotante = (y: number) => (
-    <line x1={425} y1={y} x2={575} y2={y + 4} stroke={thread} strokeWidth={4} strokeLinecap="round">
+    <line x1={425} y1={y} x2={575} y2={y + 4} stroke={ink} strokeWidth={4} strokeLinecap="round">
       <animate
         attributeName="y1"
         values={`${y};${y};${y + 7};${y + 7}`}
@@ -251,16 +250,16 @@ export function FiguraPuntadaSatin() {
         {Array.from({ length: 15 }).map((_, i) => {
           const y = 40 + i * 9;
           return (
-            <line key={i} x1={155} y1={y} x2={245} y2={y + 4} stroke={thread} strokeWidth={4} strokeLinecap="round" />
+            <line key={i} x1={155} y1={y} x2={245} y2={y + 4} stroke={ink} strokeWidth={4} strokeLinecap="round" />
           );
         })}
       </g>
       <g opacity={0}>
-        <line x1={155} y1={192} x2={245} y2={192} stroke={green} strokeWidth={1.5} />
-        <line x1={155} y1={187} x2={155} y2={197} stroke={green} strokeWidth={1.5} />
-        <line x1={245} y1={187} x2={245} y2={197} stroke={green} strokeWidth={1.5} />
-        <text x={200} y={212} textAnchor="middle" fill={green} {...labelSmall} fontWeight={600}>
-          1 – 8 mm ✓
+        <line x1={155} y1={192} x2={245} y2={192} stroke={ink} strokeWidth={1.5} />
+        <line x1={155} y1={187} x2={155} y2={197} stroke={ink} strokeWidth={1.5} />
+        <line x1={245} y1={187} x2={245} y2={197} stroke={ink} strokeWidth={1.5} />
+        <text x={200} y={212} textAnchor="middle" fill={ink} {...labelSmall} fontWeight={600}>
+          1 – 8 mm
         </text>
         <FadeIn dur={dur} from={0.4} to={0.48} />
       </g>
@@ -273,7 +272,7 @@ export function FiguraPuntadaSatin() {
           const y = 40 + i * 9;
           if (i === 7 || i === 8) return null;
           return (
-            <line key={i} x1={425} y1={y} x2={575} y2={y + 4} stroke={thread} strokeWidth={4} strokeLinecap="round" />
+            <line key={i} x1={425} y1={y} x2={575} y2={y + 4} stroke={ink} strokeWidth={4} strokeLinecap="round" />
           );
         })}
       </g>
@@ -283,8 +282,8 @@ export function FiguraPuntadaSatin() {
         <FadeIn dur={dur} from={0.27} to={0.3} />
       </g>
       <g opacity={0}>
-        <text x={500} y={212} textAnchor="middle" fill={red} {...labelSmall} fontWeight={600}>
-          &gt; 8 mm ✗ puntadas flotantes que se enganchan
+        <text x={500} y={212} textAnchor="middle" fill={ink} {...labelSmall} fontWeight={600} fontStyle="italic">
+          &gt; 8 mm · puntadas flotantes que se enganchan
         </text>
         <FadeIn dur={dur} from={0.62} to={0.72} />
       </g>
@@ -306,7 +305,7 @@ export function FiguraPuntadaTatami() {
       <g clipPath="url(#fpt-clip)">
         {rows.map((r, row) => (
           <g key={row}>
-            <line x1={80} y1={r.y} x2={300} y2={r.y} stroke={thread} strokeWidth={2.8} />
+            <line x1={80} y1={r.y} x2={300} y2={r.y} stroke={ink} strokeWidth={2.4} />
             {[0, 1, 2, 3, 4, 5, 6, 7].map((k) => {
               const x = 85 + r.offset + k * 28;
               return x < 300 ? <circle key={k} cx={x} cy={r.y} r={1.8} fill={ink} /> : null;
@@ -317,9 +316,9 @@ export function FiguraPuntadaTatami() {
 
       {/* Dirección de puntada */}
       <g opacity={0}>
-        <line x1={340} y1={72} x2={420} y2={72} stroke={blue} strokeWidth={2} />
-        <polygon points="422,72 411,66 411,78" fill={blue} />
-        <text x={430} y={76} fill={blue} {...labelSmall}>
+        <line x1={340} y1={72} x2={420} y2={72} stroke={ink} strokeWidth={2} />
+        <polygon points="422,72 411,66 411,78" fill={ink} />
+        <text x={430} y={76} fill={ink} {...labelSmall}>
           dirección de puntada
         </text>
         <FadeIn dur={dur} from={0.46} to={0.54} />
@@ -327,22 +326,214 @@ export function FiguraPuntadaTatami() {
 
       {/* El desfase de las penetraciones */}
       <g opacity={0}>
-        <line x1={85} y1={52} x2={106} y2={82} stroke={red} strokeWidth={1.5} strokeDasharray="4 3" />
+        <line x1={85} y1={52} x2={106} y2={82} stroke={ink} strokeWidth={1.5} strokeDasharray="4 3" />
         {rows.slice(0, 4).map((r, i) => (
-          <circle key={i} cx={85 + r.offset} cy={r.y} r={4} fill="none" stroke={red} strokeWidth={1.5} />
+          <circle key={i} cx={85 + r.offset} cy={r.y} r={4} fill="none" stroke={ink} strokeWidth={1.5} />
         ))}
-        <text x={340} y={110} fill={red} {...labelSmall}>
+        <text x={340} y={110} fill={ink} {...labelSmall}>
           las penetraciones se desfasan fila a fila:
         </text>
-        <text x={340} y={126} fill={red} {...labelSmall}>
+        <text x={340} y={126} fill={ink} {...labelSmall}>
           sin líneas marcadas en la superficie
         </text>
         <FadeIn dur={dur} from={0.56} to={0.66} />
       </g>
 
-      <text x={330} y={218} textAnchor="middle" fill={green} {...labelSmall} opacity={0}>
+      <text x={330} y={218} textAnchor="middle" fill={ink} {...labelSmall} opacity={0}>
         Longitud típica 3.5 – 4.2 mm · la dirección define cómo refleja la luz
         <FadeIn dur={dur} from={0.74} to={0.84} />
+      </text>
+    </svg>
+  );
+}
+
+/* ============ Capítulo 02 (contornos): Triple Run, Backstitch, Stemstitch, Motif Run ============ */
+
+// Curva compartida por las cuatro figuras de contorno
+const curvePath = 'M 40 130 C 200 40, 460 40, 620 130';
+const curveAt = (t: number) => ({
+  x: bezier(t, 40, 200, 460, 620),
+  y: bezier(t, 130, 40, 40, 130),
+});
+
+export function FiguraTripleRun() {
+  const dur = '7s';
+  // Puntadas base de Single Run
+  const dots = Array.from({ length: 11 }).map((_, i) => curveAt(i / 10));
+  return (
+    <svg viewBox="0 0 660 200" width="100%" role="img" aria-label="Triple Run: cada segmento se borda tres veces">
+      <defs>
+        <ClipReveal id="ftr-clip-a" x={30} y={20} width={600} height={130} dir="right" dur={dur} from={0.05} to={0.28} />
+        <ClipReveal id="ftr-clip-b" x={30} y={20} width={600} height={130} dir="right" dur={dur} from={0.32} to={0.5} />
+        <ClipReveal id="ftr-clip-c" x={30} y={20} width={600} height={130} dir="right" dur={dur} from={0.54} to={0.72} />
+      </defs>
+
+      {/* Pasada 1 - ida */}
+      <g clipPath="url(#ftr-clip-a)">
+        <path d={curvePath} fill="none" stroke={ink} strokeWidth={1.4} />
+        {dots.map((d, i) => (
+          <circle key={i} cx={d.x} cy={d.y} r={2.8} fill={ink} />
+        ))}
+      </g>
+      {/* Pasada 2 - vuelta */}
+      <g clipPath="url(#ftr-clip-b)">
+        <path d={curvePath} fill="none" stroke={ink} strokeWidth={1.6} transform="translate(0,-1)" />
+      </g>
+      {/* Pasada 3 - ida de nuevo */}
+      <g clipPath="url(#ftr-clip-c)">
+        <path d={curvePath} fill="none" stroke={ink} strokeWidth={1.8} transform="translate(0,1)" />
+      </g>
+
+      {/* Flechas de dirección */}
+      <g opacity={0}>
+        <text x={140} y={168} fill={ink} {...labelSmall}>
+          1 · ida
+        </text>
+        <text x={310} y={168} fill={ink} {...labelSmall}>
+          2 · vuelta
+        </text>
+        <text x={480} y={168} fill={ink} {...labelSmall}>
+          3 · ida
+        </text>
+        <FadeIn dur={dur} from={0.74} to={0.82} />
+      </g>
+
+      <text x={330} y={190} textAnchor="middle" fill={ink} {...labelSmall} opacity={0}>
+        Tres pasadas sobre el mismo trazo · línea con más presencia que Single Run
+        <FadeIn dur={dur} from={0.82} to={0.9} />
+      </text>
+    </svg>
+  );
+}
+
+export function FiguraBackstitch() {
+  const dur = '8s';
+  // Puntos a lo largo de la curva
+  const n = 10;
+  const pts = Array.from({ length: n + 1 }).map((_, i) => curveAt(i / n));
+  // Backstitch: cada puntada retrocede al punto anterior y luego avanza dos.
+  // Secuencia de puntadas (índice de inicio → fin): 0→1, 1→0, 0→2, 2→1, 1→3, 3→2, ...
+  type Seg = { a: number; b: number };
+  const segs: Seg[] = [];
+  segs.push({ a: 0, b: 1 });
+  for (let i = 1; i < n; i++) {
+    segs.push({ a: i, b: i - 1 });
+    segs.push({ a: i - 1, b: i + 1 });
+  }
+  segs.push({ a: n, b: n - 1 });
+
+  return (
+    <svg viewBox="0 0 660 200" width="100%" role="img" aria-label="Backstitch: cada puntada retrocede a la anterior">
+      {/* Trazo guía tenue */}
+      <path d={curvePath} fill="none" stroke={ink} strokeOpacity={0.15} strokeWidth={1} strokeDasharray="3 3" />
+
+      {/* Segmentos secuenciales */}
+      {segs.map((s, i) => {
+        const t0 = 0.05 + (i / segs.length) * 0.7;
+        const t1 = t0 + 0.02;
+        const p0 = pts[s.a];
+        const p1 = pts[s.b];
+        return (
+          <line
+            key={i}
+            x1={p0.x}
+            y1={p0.y}
+            x2={p1.x}
+            y2={p1.y}
+            stroke={ink}
+            strokeWidth={i === 0 ? 2 : 1.8}
+            opacity={0}
+          >
+            <FadeIn dur={dur} from={t0} to={t1} />
+          </line>
+        );
+      })}
+
+      {/* Penetraciones */}
+      {pts.map((p, i) => (
+        <circle key={i} cx={p.x} cy={p.y} r={2.6} fill={ink} opacity={0}>
+          <FadeIn dur={dur} from={0.05 + (i / n) * 0.7} to={0.08 + (i / n) * 0.7} />
+        </circle>
+      ))}
+
+      <text x={330} y={185} textAnchor="middle" fill={ink} {...labelSmall} opacity={0}>
+        Cada puntada avanza y luego retrocede al punto anterior · textura de contorno tejido
+        <FadeIn dur={dur} from={0.82} to={0.9} />
+      </text>
+    </svg>
+  );
+}
+
+export function FiguraStemstitch() {
+  const dur = '8s';
+  const n = 24;
+  // Puntadas diagonales que se superponen media longitud
+  const stitches = Array.from({ length: n }).map((_, i) => {
+    const t0 = i / n;
+    const t1 = (i + 2) / n;
+    const p0 = curveAt(Math.min(1, t0));
+    const p1 = curveAt(Math.min(1, t1));
+    // Desplazamos ligeramente para dar el efecto trenzado
+    const side = i % 2 === 0 ? -3 : 3;
+    return { p0, p1, side };
+  });
+  return (
+    <svg viewBox="0 0 660 200" width="100%" role="img" aria-label="Stemstitch: puntadas diagonales superpuestas que imitan un tallo bordado">
+      <defs>
+        <ClipReveal id="fst-clip" x={30} y={20} width={600} height={140} dir="right" dur={dur} from={0.05} to={0.7} />
+      </defs>
+
+      <g clipPath="url(#fst-clip)">
+        <path d={curvePath} fill="none" stroke={ink} strokeOpacity={0.15} strokeWidth={1} strokeDasharray="3 3" />
+        {stitches.map((s, i) => (
+          <line
+            key={i}
+            x1={s.p0.x}
+            y1={s.p0.y + s.side}
+            x2={s.p1.x}
+            y2={s.p1.y - s.side}
+            stroke={ink}
+            strokeWidth={2.6}
+            strokeLinecap="round"
+          />
+        ))}
+      </g>
+
+      <text x={330} y={190} textAnchor="middle" fill={ink} {...labelSmall} opacity={0}>
+        Puntadas oblicuas superpuestas · imita el bordado a mano de tallos y curvas decorativas
+        <FadeIn dur={dur} from={0.76} to={0.86} />
+      </text>
+    </svg>
+  );
+}
+
+export function FiguraMotifRun() {
+  const dur = '8s';
+  const n = 9;
+  // El motivo es un pequeño rombo/estrella; se estampa a lo largo de la curva.
+  const motif = (cx: number, cy: number, i: number) => (
+    <g key={i} opacity={0}>
+      <path
+        d={`M ${cx} ${cy - 8} L ${cx + 6} ${cy} L ${cx} ${cy + 8} L ${cx - 6} ${cy} Z`}
+        fill="none"
+        stroke={ink}
+        strokeWidth={1.6}
+      />
+      <line x1={cx - 6} y1={cy} x2={cx + 6} y2={cy} stroke={ink} strokeWidth={1} />
+      <FadeIn dur={dur} from={0.08 + (i / n) * 0.7} to={0.12 + (i / n) * 0.7} />
+    </g>
+  );
+  const pts = Array.from({ length: n }).map((_, i) => curveAt((i + 0.5) / n));
+  return (
+    <svg viewBox="0 0 660 200" width="100%" role="img" aria-label="Motif Run: un motivo se repite a lo largo del trazo">
+      {/* Trazo guía tenue */}
+      <path d={curvePath} fill="none" stroke={ink} strokeOpacity={0.15} strokeWidth={1} strokeDasharray="3 3" />
+
+      {pts.map((p, i) => motif(p.x, p.y, i))}
+
+      <text x={330} y={188} textAnchor="middle" fill={ink} {...labelSmall} opacity={0}>
+        Un motivo se estampa a intervalos regulares · borde decorativo, no un contorno continuo
+        <FadeIn dur={dur} from={0.82} to={0.9} />
       </text>
     </svg>
   );
@@ -1232,6 +1423,194 @@ export function FiguraCuatroCabezas() {
       <text x={330} y={220} textAnchor="middle" fill={blue} {...labelSmall} opacity={0}>
         4 prendas por ciclo: la primera pieza de cada cabeza es la muestra real de esa cabeza
         <FadeIn dur={dur} from={0.72} to={0.8} />
+      </text>
+    </svg>
+  );
+}
+
+/* ============ Capítulo 09 · las 15 agujas del cabezal ============ */
+
+export function FiguraQuinceAgujas() {
+  const n = 15;
+  const startX = 55;
+  const gap = 37;
+  return (
+    <svg
+      viewBox="0 0 660 220"
+      width="100%"
+      role="img"
+      aria-label="Barra con 15 agujas del cabezal, agrupadas en base, fijas y comodín"
+    >
+      {/* Barra portaagujas */}
+      <rect x={40} y={50} width={580} height={18} fill={paper} stroke={ink} strokeWidth={1.4} />
+
+      {/* Números por encima */}
+      {Array.from({ length: n }).map((_, i) => {
+        const x = startX + i * gap;
+        return (
+          <text
+            key={`num-${i}`}
+            x={x}
+            y={38}
+            textAnchor="middle"
+            fill={ink}
+            style={{ fontFamily: 'var(--font-mono), monospace', fontSize: 10, fontWeight: 600 }}
+          >
+            {i + 1}
+          </text>
+        );
+      })}
+
+      {/* Agujas */}
+      {Array.from({ length: n }).map((_, i) => {
+        const x = startX + i * gap;
+        const isComodin = i === n - 1;
+        return (
+          <g key={`needle-${i}`}>
+            {/* Portaagujas */}
+            <rect x={x - 5} y={68} width={10} height={14} fill={ink} />
+            {/* Cuerpo de la aguja */}
+            <line x1={x} y1={82} x2={x} y2={118} stroke={ink} strokeWidth={1.5} />
+            <polygon points={`${x - 2},118 ${x + 2},118 ${x},124`} fill={ink} />
+            {/* Marca de comodín — anillo punteado */}
+            {isComodin && (
+              <circle
+                cx={x}
+                cy={100}
+                r={9}
+                fill="none"
+                stroke={ink}
+                strokeWidth={1.2}
+                strokeDasharray="2 2"
+              />
+            )}
+          </g>
+        );
+      })}
+
+      {/* Corchetes que agrupan las categorías */}
+      {[
+        { label: 'base — más usados', from: 0, to: 3 },
+        { label: 'fijas — familias de color', from: 4, to: 13 },
+        { label: 'comodín', from: 14, to: 14 },
+      ].map((g, gi) => {
+        const x1 = startX + g.from * gap - 12;
+        const x2 = startX + g.to * gap + 12;
+        const y = 148;
+        return (
+          <g key={`grp-${gi}`}>
+            <path
+              d={`M ${x1} ${y - 4} L ${x1} ${y} L ${x2} ${y} L ${x2} ${y - 4}`}
+              fill="none"
+              stroke={ink}
+              strokeWidth={1.2}
+            />
+            <text
+              x={(x1 + x2) / 2}
+              y={y + 16}
+              textAnchor="middle"
+              fill={ink}
+              {...labelSmall}
+            >
+              {g.label}
+            </text>
+          </g>
+        );
+      })}
+
+      <text
+        x={330}
+        y={202}
+        textAnchor="middle"
+        fill={ink}
+        {...labelSmall}
+        opacity={0.65}
+      >
+        misma asignación en las 4 cabezas · una sola aguja cambia entre pedidos
+      </text>
+    </svg>
+  );
+}
+
+/* ============ Capítulo 11 · fábula del taller ============ */
+
+// Ilustración de apertura: un bastidor visto desde arriba con una aguja
+// bordando una serie de puntadas satín. Estilo B&N minimalista, animación
+// sutil (la aguja baja y sube, las puntadas aparecen una a una).
+export function FiguraTaller() {
+  const dur = '6s';
+  const stitchN = 9;
+  return (
+    <svg
+      viewBox="0 0 660 240"
+      width="100%"
+      role="img"
+      aria-label="Bastidor de bordado visto desde arriba con una aguja bordando"
+    >
+      {/* Bastidor: dos elipses concéntricas (aro exterior + aro interior) */}
+      <ellipse cx={330} cy={150} rx={200} ry={62} fill="none" stroke={ink} strokeWidth={2.4} />
+      <ellipse cx={330} cy={150} rx={192} ry={54} fill="none" stroke={ink} strokeWidth={0.8} />
+
+      {/* Tornillo del bastidor (a la derecha) */}
+      <rect x={526} y={140} width={12} height={20} fill={ink} />
+      <line x1={532} y1={135} x2={532} y2={165} stroke={ink} strokeWidth={0.6} />
+
+      {/* Puntadas ya bordadas (aparecen una por una) */}
+      {Array.from({ length: stitchN }).map((_, i) => {
+        const x = 260 + i * 12;
+        const t0 = 0.18 + i * 0.05;
+        return (
+          <line
+            key={i}
+            x1={x}
+            y1={140}
+            x2={x + 2}
+            y2={168}
+            stroke={ink}
+            strokeWidth={2.8}
+            strokeLinecap="round"
+            opacity={0}
+          >
+            <animate
+              attributeName="opacity"
+              values="0;0;1;1"
+              keyTimes={`0;${t0};${t0 + 0.03};1`}
+              dur={dur}
+              repeatCount="indefinite"
+            />
+          </line>
+        );
+      })}
+
+      {/* Aguja como grupo — baja y sube en cada ciclo */}
+      <g>
+        {/* Cuerpo */}
+        <line x1={380} y1={30} x2={380} y2={130} stroke={ink} strokeWidth={2.2} />
+        {/* Punta */}
+        <polygon points="376,130 384,130 380,142" fill={ink} />
+        {/* Ojo */}
+        <ellipse cx={380} cy={42} rx={2.4} ry={5} fill="none" stroke={ink} strokeWidth={1.2} />
+        <animateTransform
+          attributeName="transform"
+          type="translate"
+          values="0 0;0 22;0 0;0 0"
+          keyTimes="0;0.12;0.24;1"
+          dur={dur}
+          repeatCount="indefinite"
+        />
+      </g>
+
+      {/* Hilo saliendo del ojo hacia arriba y a la izquierda */}
+      <path
+        d="M 380 42 C 340 20, 280 20, 240 40"
+        fill="none"
+        stroke={ink}
+        strokeWidth={1.3}
+      />
+
+      {/* Etiqueta discreta */}
+      <text x={330} y={225} textAnchor="middle" fill={ink} {...labelSmall} opacity={0.55}>
+        el taller
       </text>
     </svg>
   );

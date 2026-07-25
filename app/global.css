@@ -2,6 +2,32 @@
 @import 'fumadocs-ui/css/neutral.css';
 @import 'fumadocs-ui/css/preset.css';
 
+/* Tipografía del sitio.
+   - Cuerpo: Newsreader (serif, cargada vía next/font)
+   - Titulares: Fraunces (serif variable)
+   - Código / kbd: IBM Plex Mono */
+@theme {
+  --font-sans: var(--font-body), Georgia, serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --default-font-family: var(--font-body), Georgia, serif;
+  --default-mono-font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+body {
+  font-family: var(--font-body), Georgia, serif;
+}
+
+h1, h2, h3, h4, h5, h6,
+.fd-heading,
+[data-slot="heading"] {
+  font-family: var(--font-heading), Fraunces, serif;
+  letter-spacing: -0.01em;
+}
+
+code, kbd, pre, samp {
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
 html {
   scrollbar-gutter: stable;
 }

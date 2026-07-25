@@ -1,11 +1,141 @@
 ---
 title: Producción multicabezal
-description: Del diseño aprobado a bordar 4 prendas por ciclo sin sorpresas
+description: Paleta de las 15 agujas, setup del taller y checklist de corrida en 4 cabezas
 ---
 
 En una máquina de 4 cabezas todo se multiplica por cuatro: la producción,
-pero también los errores. Este capítulo es la lista de control entre "el
-diseño está listo" y "el pedido está bordado".
+pero también los errores. Este capítulo cubre el setup del taller — cómo se
+ordenan las 15 agujas — y la lista de control entre "el diseño está listo" y
+"el pedido está bordado".
+
+## La paleta de las 15 agujas
+
+La máquina de 15 agujas borda sin parar cualquier diseño con hasta 15
+colores. Pero **qué color va en qué aguja** no es trivial: la asignación
+decide cuánto tiempo pierdes entre pedidos, qué tipo de hilo puedes cargar
+sin ajustar la máquina, y qué margen tienes cuando entra un pedido con una
+paleta "casi estándar".
+
+<Fig caption="La barra portaagujas del cabezal: 14 agujas fijas + 1 comodín, con la misma asignación en las 4 cabezas.">
+  <FiguraQuinceAgujas />
+</Fig>
+
+En un taller profesional las 15 agujas llevan una **paleta base** —fija
+durante semanas o meses— y solo se cambia una o dos agujas cuando entra un
+pedido con un color especial. La aguja que cambia siempre es la misma
+(típicamente la 15), y las otras 14 son intocables.
+
+### Criterios para asignar cada aguja
+
+En orden de importancia:
+
+1. **Frecuencia de uso.** Blanco, negro y grises son los colores más pedidos
+   en todo el año. Van en las primeras posiciones — las que menos se
+   modifican.
+2. **Colores base del cliente principal.** Si la mayoría del volumen es de
+   una empresa cuya bandera es azul marino y rojo, esos dos colores tienen
+   aguja fija.
+3. **Familias de color agrupadas.** Los azules cerca entre sí, los rojos
+   cerca entre sí, los verdes en su bloque. Sirve para dos cosas: menos
+   errores del operario ("puse rojo en la aguja del azul") y menos
+   distancia recorrida por el carro cuando cambia de color en pedidos con
+   varias tintas de la misma familia.
+4. **Hilos especiales aparte.** Metálicos, neones y multicolores exigen
+   ajustes de tensión y velocidad distintos. Se les asigna aguja fija en
+   posiciones estables (14 o 15) y no se mezclan con la paleta base.
+5. **Al menos una aguja comodín.** Una posición (típicamente la 15) queda
+   reservada para el color especial del pedido: el Pantone específico de la
+   marca, el amarillo exacto del logo. Cambia esa sola aguja entre pedidos y
+   deja las 14 fijas.
+
+### Paleta base sugerida
+
+Este es un punto de partida para bordado corporativo. Ajusta según tu
+cartera de clientes. El **Hex** es el color aproximado que se ve en pantalla;
+el **Pantone C** es la referencia estándar de diseño; el **hilo real** que
+compras (Madeira / Isacord / Robison-Anton) tiene su propio código que se
+elige a partir del Pantone.
+
+| # | Color | Hex | Pantone C | Uso típico |
+| --- | --- | --- | --- | --- |
+| 1 | Blanco | <Swatch color="#FFFFFF" /> `#FFFFFF` | White | Fondos, texto sobre oscuro, subyacente visible |
+| 2 | Negro | <Swatch color="#101820" /> `#101820` | Black 6 C | Contornos, texto, logos corporativos |
+| 3 | Gris medio | <Swatch color="#7F7F7F" /> `#7F7F7F` | Cool Gray 8 C | Sombras, cuerpos secundarios |
+| 4 | Gris claro / plata | <Swatch color="#BFBFBF" /> `#BFBFBF` | Cool Gray 3 C | Detalles finos, gradientes |
+| 5 | Azul marino (navy) | <Swatch color="#1B2952" /> `#1B2952` | 282 C | Uniformes, corporativo |
+| 6 | Azul rey (royal) | <Swatch color="#003399" /> `#003399` | 286 C | Bandera, deportivos |
+| 7 | Rojo bandera | <Swatch color="#C8102E" /> `#C8102E` | 186 C | Corporativo, alerta |
+| 8 | Rojo vino / burdeo | <Swatch color="#6A1B2A" /> `#6A1B2A` | 209 C | Segunda opción de rojo |
+| 9 | Amarillo canario | <Swatch color="#FFDD00" /> `#FFDD00` | Yellow C | Bandera, alta visibilidad |
+| 10 | Naranja | <Swatch color="#FF6900" /> `#FF6900` | 165 C | Complemento, alerta |
+| 11 | Verde bosque | <Swatch color="#1B4332" /> `#1B4332` | 349 C | Corporativo, militar |
+| 12 | Verde bandera | <Swatch color="#009639" /> `#009639` | 355 C | Complemento, deportivo |
+| 13 | Rosa / magenta | <Swatch color="#E4007C" /> `#E4007C` | Rhodamine Red C | Femenino, complemento |
+| 14 | Marrón / beige | <Swatch color="#6F4E37" /> `#6F4E37` | 469 C | Naturaleza, retro |
+| 15 | **Comodín** | — | según pedido | Color especial del pedido en curso |
+
+<Callout type="info">
+Estas 14 posiciones cubren >90 % de los pedidos que llegan a un taller de
+uniformes, gorras y prendas corporativas. Con solo cambiar la aguja 15 entre
+pedidos, la máquina queda operativa para casi cualquier trabajo.
+</Callout>
+
+<Callout type="warn">
+**Hex y Pantone son referencias, no el hilo.** El color final en la prenda
+depende del hilo específico que compres. Cada marca tiene su propia carta
+de conversión Pantone → SKU: por ejemplo, Pantone 286 C ≈ *Madeira Poly 1134*
+≈ *Isacord 3543*. Documenta el SKU exacto de tu proveedor en la carta de
+hilos junto a la posición de aguja.
+</Callout>
+
+### Consideraciones prácticas
+
+- **El bobbin (hilo inferior) es aparte.** Casi siempre blanco o negro,
+  según el color dominante de la prenda del pedido. Se prepara antes de
+  cada corrida, no forma parte de las 15 agujas.
+- **Las 4 cabezas enhebradas igual.** Todas comparten la misma asignación
+  aguja → color. Un error de enhebrado (aguja 6 con hilo distinto en una
+  cabeza) produce el 25 % del pedido con el color equivocado y sin que la
+  máquina se dé cuenta.
+- **Mismo lote de hilo, siempre que sea posible.** Dos carretes del mismo
+  color y la misma marca pueden variar ligeramente entre lotes. Para pedidos
+  grandes, asegurar suficiente carrete del mismo lote antes de arrancar.
+- **Documenta la paleta actual.** En la pared de la máquina, un cartel con
+  la asignación en curso: **aguja → nombre del color → código de hilo → marca**
+  (por ejemplo *"6 · Royal Blue · Madeira Poly 1134"*). Cualquier operario
+  verifica en tres segundos si un enhebrado quedó bien.
+- **Cambia agujas en batch, no por pedido.** Si tres pedidos consecutivos
+  piden verde flúor, cambia una vez, borda los tres, cambia de vuelta.
+  Cambiar agujas para cada pedido individual pierde tiempo y multiplica la
+  probabilidad de error.
+- **En Wilcom, el diseñador mapea con nombres.** Al armar el `.EMB`, cada
+  color del diseño se asigna a un slot de aguja por **nombre** (ej.
+  "Royal Blue"), no por número. Si mañana cambia la posición física en la
+  máquina, el diseño sigue produciendo bien.
+
+### Cuando el diseño excede 15 colores
+
+Ocurre: el cliente aprueba un logo con 17 tintas. Tres opciones, en orden de
+preferencia:
+
+1. **Rediseñar consolidando colores similares.** Dos rojos casi idénticos se
+   unifican al más común; un gris al 30 % y uno al 40 % se unifican al 35 %.
+   Casi siempre es aceptable — el bordado ya interpreta, no reproduce.
+2. **Programar una parada para reenhebrar.** La máquina se detiene, se
+   cambia una aguja al color 16, y se retoma. Suma tiempo y un punto extra
+   de riesgo (enhebrado mal, tensión mal ajustada).
+3. **Bordar el diseño en dos pasos.** Ciclo 1 con los primeros 15 colores,
+   ciclo 2 con los restantes sobre la misma prenda. Requiere que el diseño
+   esté armado para ello (con marcas de registro y una parada explícita).
+
+La opción 1 es la sensata en el 90 % de los casos. Guarda las otras dos para
+cuando el cliente insiste.
+
+<Callout type="warn">
+Un diseño con más de 8 colores ya es sospechoso: casi siempre hay tintas
+que se pueden consolidar sin que nadie note la diferencia en el bordado
+terminado.
+</Callout>
 
 ## Antes de la corrida
 
@@ -13,8 +143,9 @@ diseño está listo" y "el pedido está bordado".
    para la muestra).
 2. **Exportar el `.DST`** desde el `.EMB` final — verificar tamaño y conteo de
    puntadas contra la muestra aprobada.
-3. **Carta de hilos:** asignación aguja → color documentada (las 15 agujas
-   enhebradas igual en las 4 cabezas).
+3. **Carta de hilos del pedido:** anotar qué colores del diseño usan qué
+   agujas de la paleta actual, y qué agujas se cambian (habitualmente solo
+   la comodín). Las 4 cabezas enhebradas igual.
 4. **Estabilizador y aros** definidos: tipo, capas y tamaño de aro.
 5. **Prueba de las 4 cabezas:** el primer ciclo completo se revisa prenda por
    prenda — tensiones distintas por cabeza son normales y se corrigen ahí.
